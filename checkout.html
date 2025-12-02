@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - SUSHISHUKA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'ui-sans-serif', 'system-ui'],
+                        'display': ['Playfair Display', 'ui-serif', 'serif'],
+                    },
+                    colors: {
+                        brand: 'var(--brand-color)',
+                        'brand-light': 'var(--brand-light)',
+                        'brand-dark': 'var(--brand-dark)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --brand-color: #f97316;
+            --brand-light: #fed7aa;
+            --brand-dark: #ea580c;
+        }
+        
+        .tab-active {
+            @apply bg-brand text-white;
+        }
+        
+        .tab-inactive {
+            @apply bg-gray-100 text-gray-600 hover:bg-gray-200;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-4">
+                <!-- left: logo -->
+                <div class="flex items-center gap-4">
+                    <div class="text-2xl font-bold text-brand flex items-center gap-2">
+                        <img src="./asset/logo.png" alt="SushiShuka Logo" class="w-8 h-8 rounded-lg object-cover" />
+                        <a href="index.html" class="hover:opacity-80">SUSHISHUKA</a>
+                    </div>
+                </div>
+
+                <!-- center: checkout title -->
+                <div class="hidden md:flex flex-1 justify-center">
+                    <h1 class="text-xl font-semibold text-gray-900">Checkout</h1>
+                </div>
+
+                <!-- right: back to menu -->
+                <div class="flex items-center gap-3">
+                    <a href="menu.html" class="text-sm font-medium text-gray-700 hover:text-brand transition-colors px-3 py-2 rounded-lg hover:bg-gray-50 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        <span class="hidden sm:inline">Kembali ke Menu</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile checkout title -->
+            <div class="md:hidden pb-4 text-center">
+                <h1 class="text-xl font-semibold text-gray-900">Checkout</h1>
+            </div>
+
+            <!-- Tab menu -->
+            <nav class="border-t bg-gray-50/50">
+                <ul class="flex gap-20 text-sm overflow-x-auto py-3 justify-center">
+                    <li><a href="index.html" class="py-2 px-1 text-gray-600 hover:text-brand transition-colors font-medium whitespace-nowrap">Home</a></li>
+                    <li><a href="menu.html" class="py-2 px-1 text-gray-600 hover:text-brand transition-colors font-medium whitespace-nowrap">Menu</a></li>
+                    <li><a href="stores.html" class="py-2 px-1 text-gray-600 hover:text-brand transition-colors font-medium whitespace-nowrap">Stores</a></li>
+                    <li><a href="contact.html" class="py-2 px-1 text-gray-600 hover:text-brand transition-colors font-medium whitespace-nowrap">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        
+        <!-- Step Indicator -->
+        <div class="flex items-center justify-center mb-6 sm:mb-8">
+            <div class="flex items-center">
+                <div id="step1Indicator" class="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-brand text-white rounded-full font-semibold text-sm sm:text-base">
+                    1
+                </div>
+                <div class="w-12 sm:w-16 h-1 bg-gray-300 mx-2">
+                    <div id="progressBar" class="h-full bg-brand transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div id="step2Indicator" class="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-gray-300 text-gray-600 rounded-full font-semibold text-sm sm:text-base">
+                    2
+                </div>
+            </div>
+            <div class="ml-4 hidden sm:flex items-center gap-4 text-sm text-gray-600">
+                <span id="stepText">Review Pesanan</span>
+            </div>
+        </div>
+
+        <!-- Step 1: Review Cart -->
+        <div id="step1" class="bg-white rounded-2xl shadow-lg border border-gray-100 p-4 sm:p-6 lg:p-8 mb-6">
+            <div class="text-center sm:text-left mb-6">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Review Pesanan Anda</h2>
+                <p class="text-gray-600 text-sm sm:text-base">Pastikan pesanan Anda sudah benar sebelum melanjutkan</p>
+            </div>
+            
+            <!-- Cart Items -->
+            <div id="checkoutCartItems" class="space-y-4 mb-6">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+            
+            <!-- Empty Cart Message -->
+            <div id="emptyCartMessage" class="text-center py-8 sm:py-12 hidden">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 sm:w-10 sm:h-10 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m1.6 8L5 3H3m4 10v6a2 2 0 002 2h6a2 2 0 002-2v-6m-10 0V9a2 2 0 012-2h6a2 2 0 012 2v4.01"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2">🛒 Keranjang Kosong</h3>
+                <p class="text-gray-600 mb-4 text-sm sm:text-base max-w-md mx-auto">Silakan tambahkan menu favorit Anda terlebih dahulu untuk melanjutkan pesanan</p>
+                <a href="menu.html" class="inline-flex items-center gap-2 bg-brand text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium hover:bg-brand/90 transition-all duration-200 transform hover:scale-105 shadow-lg text-sm sm:text-base">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                    </svg>
+                    Pilih Menu Sekarang
+                </a>
+            </div>
+            
+            <!-- Total Section -->
+            <div id="totalSection" class="border-t border-gray-200 pt-6">
+                <div class="bg-gray-50 rounded-xl p-4 sm:p-6 mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-600 text-sm sm:text-base">Subtotal:</span>
+                        <span id="subtotalPrice" class="font-medium text-sm sm:text-base">Rp0</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-600 text-sm sm:text-base">Pajak (10%):</span>
+                        <span id="taxPrice" class="font-medium text-sm sm:text-base">Rp0</span>
+                    </div>
+                    <div class="border-t border-gray-200 pt-3 mt-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg sm:text-xl font-bold text-gray-900">Total:</span>
+                            <span id="totalPrice" class="text-lg sm:text-xl font-bold text-brand">Rp0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="proceedToStep2" class="w-full bg-gradient-to-r from-brand to-orange-600 text-white py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg hover:from-orange-600 hover:to-red-600 transition-all duration-200 transform hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                    Lanjut ke Pembayaran 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Order Details & Payment -->
+        <div id="step2" class="bg-white rounded-2xl shadow-lg border border-gray-100 p-4 sm:p-6 lg:p-8 hidden">
+            <div class="text-center sm:text-left mb-6">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Detail Pesanan & Pembayaran</h2>
+                <p class="text-gray-600 text-sm sm:text-base">Lengkapi informasi pesanan dan pilih metode pembayaran</p>
+            </div>
+            
+            <!-- Order Type Tabs -->
+            <div class="bg-gray-100 p-1 rounded-xl mb-6">
+                <div class="grid grid-cols-2 gap-1">
+                    <button id="dineInTab" class="py-3 px-4 rounded-lg font-medium transition-all duration-200 tab-active">
+                        <span class="flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                            <span class="hidden sm:inline">Dine In</span>
+                            <span class="sm:hidden">Makan di Tempat</span>
+                        </span>
+                    </button>
+                    <button id="takeAwayTab" class="py-3 px-4 rounded-lg font-medium transition-all duration-200 tab-inactive">
+                        <span class="flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                            <span class="hidden sm:inline">Take Away</span>
+                            <span class="sm:hidden">Bawa Pulang</span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Form Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Left Column: Customer Info -->
+                <div>
+                    <!-- Dine In Form -->
+                    <div id="dineInForm">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-6 h-6 bg-brand/10 rounded-full flex items-center justify-center">
+                                <svg class="w-3 h-3 text-brand" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900">Informasi Pemesan</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Pemesan *</label>
+                                <input type="text" id="dineInName" class="w-full px-4 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all duration-200 text-sm sm:text-base" placeholder="Masukkan nama lengkap Anda">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nomor Meja *</label>
+                                <select id="tableNumber" class="w-full px-4 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all duration-200 text-sm sm:text-base bg-white">
+                                    <option value="">🪑 Pilih nomor meja</option>
+                                    <option value="1">Meja 1 (Dekat jendela)</option>
+                                    <option value="2">Meja 2 (Area tengah)</option>
+                                    <option value="3">Meja 3 (Area belakang)</option>
+                                    <option value="4">Meja 4 (VIP Corner)</option>
+                                    <option value="5">Meja 5 (Outdoor)</option>
+                                    <option value="6">Meja 6</option>
+                                    <option value="7">Meja 7</option>
+                                    <option value="8">Meja 8</option>
+                                    <option value="9">Meja 9</option>
+                                    <option value="10">Meja 10</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nomor Telepon (opsional)</label>
+                                <input type="tel" id="dineInPhone" class="w-full px-4 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all duration-200 text-sm sm:text-base" placeholder="📱 08xxxxxxxxxx (untuk konfirmasi pesanan)">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Catatan Tambahan</label>
+                                <textarea id="dineInNote" rows="3" class="w-full px-4 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all duration-200 text-sm sm:text-base resize-none" placeholder="💭 Permintaan khusus atau catatan untuk kitchen (opsional)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Take Away Form -->
+                    <div id="takeAwayForm" class="hidden">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-6 h-6 bg-brand/10 rounded-full flex items-center justify-center">
+                                <svg class="w-3 h-3 text-brand" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900">Informasi Pengiriman</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Pemesan *</label>
+                                <input type="text" id="takeAwayName" class="w-full px-4 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all duration-200 text-sm sm:text-base" placeholder="Masukkan nama lengkap Anda">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap *</label>
+                                <textarea id="takeAwayAddress" rows="3" class="w-full px-4 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all duration-200 text-sm sm:text-base resize-none" placeholder="📍 Jalan, RT/RW, Kelurahan, Kecamatan, Kota"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nomor Telepon *</label>
+                                <input type="tel" id="takeAwayPhone" class="w-full px-4 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all duration-200 text-sm sm:text-base" placeholder="📱 08xxxxxxxxxx">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Catatan Tambahan</label>
+                                <textarea id="takeAwayNote" rows="3" class="w-full px-4 py-2.5 sm:py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all duration-200 text-sm sm:text-base resize-none" placeholder="💭 Patokan alamat, instruksi khusus, atau catatan untuk kitchen"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Method -->
+                    <div class="mt-6 sm:mt-8">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-6 h-6 bg-brand/10 rounded-full flex items-center justify-center">
+                                <svg class="w-3 h-3 text-brand" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zM14 6a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2h6zM4 11a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zM7 9a1 1 0 000 2h1a1 1 0 100-2H7zM10 9a1 1 0 000 2h1a1 1 0 100-2h-1z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900">Metode Pembayaran</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-3 sm:p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-brand/30 hover:bg-brand/5 transition-all duration-200 group">
+                                <input type="radio" name="paymentMethod" value="qris" class="text-brand focus:ring-brand/20 w-4 h-4">
+                                <div class="ml-3 flex items-center gap-3 flex-1">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
+                                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 2v12h14V6H5z"/>
+                                            <path d="M7 8h2v2H7V8zm0 4h2v2H7v-2zm4-4h2v2h-2V8zm0 4h2v2h-2v-2zm4-4h2v2h-2V8z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-semibold text-gray-900 text-sm sm:text-base flex items-center gap-2">
+                                            💳 QRIS
+                                            <span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded-full font-medium">Populer</span>
+                                        </div>
+                                        <div class="text-xs sm:text-sm text-gray-600">Scan QR Code untuk bayar instant</div>
+                                    </div>
+                                </div>
+                            </label>
+                            
+                            <label id="cashierPaymentOption" class="flex items-center p-3 sm:p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-brand/30 hover:bg-brand/5 transition-all duration-200 group">
+                                <input type="radio" name="paymentMethod" value="cashier" class="text-brand focus:ring-brand/20 w-4 h-4" checked>
+                                <div class="ml-3 flex items-center gap-3 flex-1">
+                                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
+                                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="font-semibold text-gray-900 text-sm sm:text-base" id="cashierPaymentText">💰 Bayar di Kasir</div>
+                                        <div class="text-xs sm:text-sm text-gray-600" id="cashierPaymentDesc">Bayar langsung ke kasir saat pesanan siap</div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Order Summary -->
+                <div class="lg:sticky lg:top-6">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-6 h-6 bg-brand/10 rounded-full flex items-center justify-center">
+                            <svg class="w-3 h-3 text-brand" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900">Ringkasan Pesanan</h3>
+                    </div>
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-4 sm:p-6 border border-gray-200">
+                        <div id="orderSummaryItems" class="space-y-3 mb-4">
+                            <!-- Order items will be populated by JavaScript -->
+                        </div>
+                        
+                        <div class="border-t border-gray-300 pt-4 mt-4">
+                            <div class="space-y-3 mb-6">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Subtotal</span>
+                                    <span id="orderSubtotal" class="font-medium">Rp0</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Pajak (10%)</span>
+                                    <span id="orderTax" class="font-medium">Rp0</span>
+                                </div>
+                                <div class="bg-brand/5 rounded-lg p-3">
+                                    <div class="flex justify-between text-lg font-bold">
+                                        <span class="text-gray-900">Total Pembayaran</span>
+                                        <span id="orderTotal" class="text-brand">Rp0</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button id="placeOrder" class="w-full bg-gradient-to-r from-brand to-orange-600 text-white py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg hover:from-orange-600 hover:to-red-600 transition-all duration-200 transform hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                                🚀 Konfirmasi Pesanan
+                            </button>
+                            <button id="backToStep1" class="w-full mt-3 bg-white border-2 border-gray-300 text-gray-700 py-2.5 sm:py-3 rounded-xl font-medium text-sm sm:text-base hover:bg-gray-50 transition-all duration-200">
+                                ← Kembali ke Review
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- Mobile Cart Sidebar -->
+    <div id="mobileCart" class="fixed inset-0 z-40 lg:hidden hidden">
+        <div id="mobileCartBackdrop" class="absolute inset-0 bg-black opacity-40"></div>
+        <div class="absolute right-0 top-0 h-full w-80 bg-white shadow-lg p-4">
+            <div class="flex items-center justify-between mb-3">
+                <h4 class="text-lg font-medium">Keranjang</h4>
+                <button id="mobileCartClose" class="text-gray-600">Tutup</button>
+            </div>
+            <div id="mobileCartItems" class="space-y-3 max-h-[60vh] overflow-auto"></div>
+            <div class="border-t pt-4 mt-4">
+                <div class="flex justify-between items-center mb-3">
+                    <div class="text-sm text-gray-600">Subtotal</div>
+                    <div id="mobileCartSubtotal" class="text-lg font-semibold">Rp0</div>
+                </div>
+                <button id="mobileCheckoutBtn" class="w-full py-2 bg-brand text-white rounded-lg">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div id="receiptModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto border border-gray-200">
+            <div class="p-4 sm:p-6">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-2">🎉 Pesanan Berhasil!</h3>
+                    <p class="text-gray-600 text-sm sm:text-base">Terima kasih atas pesanan Anda. Silakan simpan struk ini sebagai bukti pembayaran.</p>
+                </div>
+                
+                <!-- Receipt Content -->
+                <div id="receiptContent" class="border-t border-b border-gray-200 py-6 my-6">
+                    <!-- Receipt details will be populated by JavaScript -->
+                </div>
+                
+                <div class="flex gap-3">
+                    <button id="printReceipt" class="flex-1 bg-gray-100 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-200 transition-colors">
+                        Print Struk
+                    </button>
+                    <button id="newOrder" class="flex-1 bg-brand text-white py-3 rounded-lg font-medium hover:bg-brand/90 transition-colors">
+                        Pesan Lagi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QRIS Modal -->
+    <div id="qrisModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-sm w-full">
+            <div class="p-6">
+                <div class="text-center mb-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Scan QRIS</h3>
+                    <p class="text-gray-600">Scan kode QR berikut untuk melakukan pembayaran</p>
+                </div>
+                
+                <!-- QR Code -->
+                <div class="flex justify-center mb-6">
+                    <div class="w-48 h-48 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center">
+                        <div class="text-center">
+                            <svg class="w-12 h-12 text-gray-400 mx-auto mb-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 2v12h14V6H5z"/>
+                                <path d="M7 8h2v2H7V8zm0 4h2v2H7v-2zm4-4h2v2h-2V8zm0 4h2v2h-2v-2zm4-4h2v2h-2V8z"/>
+                            </svg>
+                            <p class="text-sm text-gray-500">QR Code</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mb-6">
+                    <p class="text-lg font-semibold text-gray-900 mb-1">Total Pembayaran</p>
+                    <p id="qrisTotal" class="text-2xl font-bold text-brand">Rp0</p>
+                </div>
+                
+                <div class="space-y-3">
+                    <button id="qrisComplete" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 rounded-xl font-semibold hover:from-emerald-600 hover:to-green-700 transition-all duration-200 transform hover:scale-105 shadow-lg flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Pembayaran Selesai
+                    </button>
+                    <button id="qrisCancel" class="w-full bg-white border-2 border-gray-300 text-gray-700 py-3 rounded-xl font-medium hover:bg-gray-50 transition-all duration-200">
+                        Batal Pembayaran
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="./asset/logo.png" alt="Sushishuka Logo" class="w-8 h-8 rounded-lg" />
+                        <span class="text-xl font-bold">SUSHISHUKA</span>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md">Platform pemesanan makanan yang menghubungkan Anda dengan cita rasa terbaik. Pesan mudah, nikmati langsung.</p>
+                    <div>
+                        <div class="font-semibold mb-3">Follow Us</div>
+                        <div class="flex gap-4">
+                            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                            </a>
+                            <a href="https://pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.754.099.12.112.222.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.748-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641.001.012.017z"/></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            </a>
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Quick Links</h3>
+                    <div class="space-y-3 text-gray-400">
+                        <div><a href="index.html" class="hover:text-white transition-colors">Home</a></div>
+                        <div><a href="menu.html" class="hover:text-white transition-colors">Menu</a></div>
+                        <div><a href="stores.html" class="hover:text-white transition-colors">Stores</a></div>
+                        <div><a href="contact.html" class="hover:text-white transition-colors">Contact</a></div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <div class="space-y-3 text-gray-400">
+                        <div><a href="contact.html" class="hover:text-white transition-colors">About Us</a></div>
+                        <div><a href="contact.html" class="hover:text-white transition-colors">Help Center</a></div>
+                        <div><a href="contact.html" class="hover:text-white transition-colors">Privacy Policy</a></div>
+                        <div><a href="contact.html" class="hover:text-white transition-colors">Terms & Conditions</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">&copy; 2025 SushiShuka. All rights reserved.</p>
+                <p class="text-gray-400 text-sm mt-2 sm:mt-0">Made with ❤️ for food lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="src/navbar.js" defer></script>
+    <script src="src/checkout.js" defer></script>
+    <script src="src/theme.js" defer></script>
+</body>
+</html>
