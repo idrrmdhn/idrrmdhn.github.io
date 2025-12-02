@@ -1,0 +1,50 @@
+[
+  {
+    "id": "jakarta-pusat",
+    "name": "SUSHISHUKA Jakarta Pusat",
+    "badge": "Flagship Store",
+    "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3",
+    "address": "Jl. Sudirman No. 123, Tanah Abang",
+    "city": "Jakarta Pusat 10110",
+    "phone": "(021) 1234-5678",
+    "hours": "08:00 - 22:00 WIB",
+    "rating": 4.8,
+    "services": ["Dine In", "Takeaway", "Delivery", "WiFi"]
+  },
+  {
+    "id": "bandung",
+    "name": "SUSHISHUKA Bandung",
+    "badge": "Popular",
+    "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3",
+    "address": "Jl. Braga No. 45, Sumur Bandung",
+    "city": "Bandung 40111",
+    "phone": "(022) 8765-4321",
+    "hours": "09:00 - 21:00 WIB",
+    "rating": 4.7,
+    "services": ["Dine In", "Takeaway", "Delivery", "Outdoor Seating"]
+  },
+  {
+    "id": "surabaya",
+    "name": "SUSHISHUKA Surabaya",
+    "badge": "New",
+    "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3",
+    "address": "Jl. Tunjungan No. 67, Genteng",
+    "city": "Surabaya 60275",
+    "phone": "(031) 9876-5432",
+    "hours": "10:00 - 22:00 WIB",
+    "rating": 4.6,
+    "services": ["Dine In", "Takeaway", "Delivery", "Drive Thru"]
+  },
+  {
+    "id": "yogyakarta",
+    "name": "SUSHISHUKA Yogyakarta",
+    "badge": "Heritage",
+    "image": "https://images.unsplash.com/photo-1559329007-40df8a9345d8?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3",
+    "address": "Jl. Malioboro No. 89, Sosromenduran",
+    "city": "Yogyakarta 55213",
+    "phone": "(0274) 5555-1234",
+    "hours": "08:30 - 23:00 WIB",
+    "rating": 4.9,
+    "services": ["Dine In", "Takeaway", "Delivery", "Live Music"]
+  }
+]
